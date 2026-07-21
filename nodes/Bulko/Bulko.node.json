@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-bulko",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing", "Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/blureshot/n8n-nodes-bulko#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/blureshot/n8n-nodes-bulko#operations"
+			}
+		]
+	}
+}

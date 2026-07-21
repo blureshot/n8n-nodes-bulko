@@ -1,19 +1,25 @@
 {
-	"name": "n8n-nodes-<...>",
+	"name": "n8n-nodes-bulko",
 	"version": "0.1.0",
-	"description": "",
+	"description": "Automate Bulko email campaigns, subscribers, replies, account balance, and SMTP access in n8n.",
 	"license": "MIT",
-	"homepage": "",
+	"homepage": "https://bulko.io/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api",
 	"keywords": [
-		"n8n-community-node-package"
+		"n8n-community-node-package",
+		"bulko",
+		"email",
+		"email-marketing",
+		"campaigns",
+		"automation",
+		"smtp"
 	],
 	"author": {
-		"name": "",
-		"email": ""
+		"name": "Bulko",
+		"email": "support@bulko.io"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/<...>/n8n-nodes-<...>.git"
+		"url": "https://github.com/blureshot/n8n-nodes-bulko.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -21,6 +27,7 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test tests/*.test.cjs",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},
@@ -31,16 +38,14 @@
 		"n8nNodesApiVersion": 1,
 		"strict": true,
 		"credentials": [
-			"dist/credentials/GithubIssuesApi.credentials.js",
-			"dist/credentials/GithubIssuesOAuth2Api.credentials.js"
+			"dist/credentials/BulkoApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/GithubIssues/GithubIssues.node.js",
-			"dist/nodes/Example/Example.node.js"
+			"dist/nodes/Bulko/Bulko.node.js"
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "*",
+		"@n8n/node-cli": "^0.40.2",
 		"eslint": "9.39.4",
 		"prettier": "3.8.3",
 		"release-it": "20.2.0",
