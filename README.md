@@ -6,16 +6,18 @@ Use it to launch permission-based campaigns, import subscribers, read replies an
 
 ## Installation
 
-In a self-hosted n8n instance, open **Settings → Community Nodes**, select **Install**, and enter:
+Until the npm publisher is connected, install the GitHub release in the custom nodes directory of a self-hosted n8n instance:
+
+```bash
+mkdir -p ~/.n8n/nodes
+cd ~/.n8n/nodes
+npm install https://github.com/blureshot/n8n-nodes-bulko/releases/download/v0.1.0/n8n-nodes-bulko-0.1.0.tgz
+```
+
+Restart n8n after installation. Once the npm release is available, **Settings → Community Nodes → Install** will accept the shorter package name:
 
 ```text
 n8n-nodes-bulko
-```
-
-The package can also be installed in a custom n8n deployment with:
-
-```bash
-npm install n8n-nodes-bulko
 ```
 
 ## Credentials
