@@ -1,6 +1,6 @@
 # n8n-nodes-bulko
 
-This package adds [Bulko](https://bulko.io/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api) email automation to n8n.
+This package adds [Bulko](https://bulko.io/en/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api) email automation to n8n.
 
 Use it to launch permission-based campaigns, import subscribers, read replies and campaign statistics, inspect account balances, and list SMTP Access packages.
 
@@ -11,7 +11,7 @@ Until the npm publisher is connected, install the GitHub release in the custom n
 ```bash
 mkdir -p ~/.n8n/nodes
 cd ~/.n8n/nodes
-npm install https://github.com/blureshot/n8n-nodes-bulko/releases/download/v0.1.0/n8n-nodes-bulko-0.1.0.tgz
+npm install https://github.com/blureshot/n8n-nodes-bulko/releases/download/v0.1.1/n8n-nodes-bulko-0.1.1.tgz
 ```
 
 Restart n8n after installation. Once the npm release is available, **Settings → Community Nodes → Install** will accept the shorter package name:
@@ -22,7 +22,7 @@ n8n-nodes-bulko
 
 ## Credentials
 
-1. Sign in to [Bulko](https://bulko.io/login/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api).
+1. Sign in to [Bulko](https://bulko.io/en/accounts/login/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api).
 2. Open the API keys section in your dashboard and create a key.
 3. In n8n, create a **Bulko API** credential and paste the key beginning with `bulko_live_`.
 4. Select **Save**. n8n validates the credential against the account balance endpoint.
@@ -53,7 +53,7 @@ The Launch operation requires an explicit permission confirmation. It is intenti
 
 ## Responsible use
 
-Only send to recipients who may lawfully receive the message. Bulko applies suppression checks, rate limits, content safety controls, and available-credit limits. Usage is governed by the [Acceptable Use Policy](https://bulko.io/en/acceptable-use-policy/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api), [Terms of Service](https://bulko.io/en/terms-of-service/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api), and applicable privacy and anti-spam laws.
+Only send to recipients who may lawfully receive the message. Bulko applies suppression checks, rate limits, content safety controls, and available-credit limits. Usage is governed by the [Acceptable Use Policy](https://bulko.io/en/acceptable-use/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api), [Terms of Service](https://bulko.io/en/terms-of-service/?utm_source=n8n&utm_medium=community_node&utm_campaign=bulko_api), and applicable privacy and anti-spam laws.
 
 ## Development
 
