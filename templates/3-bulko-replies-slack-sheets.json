@@ -1,0 +1,253 @@
+{
+  "name": "Send Bulko cold email replies to Slack and Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Send Bulko cold email replies to Slack and Google Sheets\nEvery 15 minutes the workflow reads classified replies from your Bulko campaigns (positive, manual review), skips the ones it has already handled, posts each new reply to a Slack channel and logs it in a Google Sheet so your team can follow up fast.\n\nBulko classifies replies (positive, negative, bounce) so you can route only the interesting ones.\n\n[Bulko API docs](https://bulko.io/en/integrations/?utm_source=n8n&utm_medium=template&utm_campaign=n8n-replies-slack)",
+        "height": 260,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        -260
+      ],
+      "id": "31f86f54-39b1-49f5-93e0-89783f682571",
+      "name": "Sticky Note - Overview"
+    },
+    {
+      "parameters": {
+        "content": "## Setup\n1. Create an API key in your Bulko dashboard and add a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_API_KEY`. Select it in the HTTP Request node.\n2. Connect **Slack** and choose the channel. Connect **Google Sheets** and pick a sheet with the header row: `received_at`, `from`, `campaign`, `subject`, `status`, `sentiment`, `reply`.\n3. Change the `status` query parameter in the HTTP Request node if you also want `manual_review` or `negative` replies.\n4. Activate. The Remove Duplicates node remembers reply ids between runs, so each reply is posted once.\n\n[Bulko for cold email outreach](https://bulko.io/en/?utm_source=n8n&utm_medium=template&utm_campaign=n8n-replies-slack)",
+        "height": 300,
+        "width": 520,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        20
+      ],
+      "id": "99f7f028-6309-4dc8-98b2-81c7158dab2b",
+      "name": "Sticky Note - Setup"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -180,
+        -60
+      ],
+      "id": "4f04a000-493c-4d94-b558-78e1e8439fa4",
+      "name": "Every 15 minutes"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://bulko.io/api/v1/replies",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "positive"
+            },
+            {
+              "name": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        40,
+        -60
+      ],
+      "id": "7116223f-d17c-4e3c-9d31-f8c16ac059cf",
+      "name": "Get positive replies from Bulko",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Bulko API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -60
+      ],
+      "id": "8f44244a-acc5-4263-9f40-a679e4e70864",
+      "name": "Split replies"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -60
+      ],
+      "id": "28c00620-fd43-4399-9271-e19cd032e265",
+      "name": "Skip already handled"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "text": "=:incoming_envelope: *New reply* from {{ $json.from }}\nCampaign: {{ $json.campaign_name }}\nSubject: {{ $json.subject }}\n>{{ ($json.body || '').slice(0, 300) }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        720,
+        -140
+      ],
+      "id": "69c0a3f1-ae16-4052-a077-cdc115193d6b",
+      "name": "Post to Slack",
+      "credentials": {
+        "slackApi": {
+          "id": "",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{ $json.received_at }}",
+            "from": "={{ $json.from }}",
+            "campaign": "={{ $json.campaign_name }}",
+            "subject": "={{ $json.subject }}",
+            "status": "={{ $json.status }}",
+            "sentiment": "={{ $json.sentiment }}",
+            "reply": "={{ ($json.body || '').slice(0, 1000) }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        80
+      ],
+      "id": "5708cc92-2602-4f45-a59c-1fa37bb2aa95",
+      "name": "Log in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Get positive replies from Bulko",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get positive replies from Bulko": {
+      "main": [
+        [
+          {
+            "node": "Split replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split replies": {
+      "main": [
+        [
+          {
+            "node": "Skip already handled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip already handled": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log in Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

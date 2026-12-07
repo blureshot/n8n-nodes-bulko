@@ -1,0 +1,297 @@
+{
+  "name": "Add webhook leads to a Bulko subscriber list and launch an email campaign via API",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Add new leads to a Bulko list and launch a campaign\n**Flow A (top):** a form, CRM or landing page posts a lead to the webhook. The lead is checked and imported into a Bulko subscriber list through the API.\n**Flow B (bottom):** run it manually, or on a schedule, to launch a campaign to that list. Bulko removes unsubscribed and bounced addresses, tracks opens, clicks and replies, and can schedule the send.\n\nPOST body example: `{\"email\":\"jane@company.com\",\"name\":\"Jane\"}`\n\n[Bulko API docs](https://bulko.io/en/integrations/?utm_source=n8n&utm_medium=template&utm_campaign=n8n-leads-campaign)",
+        "height": 300,
+        "width": 560
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        -300
+      ],
+      "id": "572173eb-d6af-4531-b524-12bc81f785f3",
+      "name": "Sticky Note - Overview"
+    },
+    {
+      "parameters": {
+        "content": "## Setup\n1. Create an API key in your Bulko dashboard and add a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_API_KEY`. Select it in both HTTP Request nodes.\n2. Set the list name in **Import into Bulko list**. The first import creates the list. Copy its numeric id from the response (`list.id`) into **Launch campaign**.\n3. Write your subject and HTML body in **Launch campaign**. Use the sender name and Reply-To you want recipients to see.\n4. Optional: set `scheduled_at` (ISO 8601 with timezone) to schedule the send instead of sending immediately.\n\nOnly add contacts who can reasonably expect your email (B2B, no purchased lists): [Acceptable Use Policy](https://bulko.io/en/acceptable-use/?utm_source=n8n&utm_medium=template&utm_campaign=n8n-leads-campaign)",
+        "height": 320,
+        "width": 560,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        60
+      ],
+      "id": "76dbcecd-2b91-49af-aa3c-a1ecd54c14cb",
+      "name": "Sticky Note - Setup"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bulko-new-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        -200
+      ],
+      "id": "4fe80f9a-709c-4333-8a62-1666484b7016",
+      "name": "Receive lead",
+      "webhookId": "55f78c68-2a89-4bfe-9b9b-73f01cb80afa"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2f43058-ab2c-4280-a6dd-8fe0dfc89f83",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex",
+                "singleValue": false
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        60,
+        -200
+      ],
+      "id": "58833585-efae-4b44-b027-fb1834b746f1",
+      "name": "Valid email?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bulko.io/api/v1/subscribers/import",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ list_name: 'n8n leads', emails: [{ email: $json.body.email.trim().toLowerCase(), name: $json.body.name || '' }] }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        -260
+      ],
+      "id": "b6956d63-fa29-4a9d-ad5a-f94a1e53b16e",
+      "name": "Import into Bulko list",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Bulko API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, added: $json.list.added, list_id: $json.list.id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        540,
+        -260
+      ],
+      "id": "744f109e-3daf-48ad-bcf9-3236fcfcd663",
+      "name": "Respond OK"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'invalid email' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        300,
+        -100
+      ],
+      "id": "1b016f69-c85b-42dc-9133-5aaf85676f2f",
+      "name": "Respond invalid"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        260
+      ],
+      "id": "5c17ff05-5cff-46a4-b0c5-1dd788b4ab87",
+      "name": "Run campaign manually"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bulko.io/api/v1/campaigns/launch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  name: 'Outreach ' + $now.toFormat('yyyy-LL-dd'),\n  subject: 'A quick idea for your team',\n  body: '<p>Hello,</p><p>Replace this with your own short, specific message.</p><p>Best,<br>Alex</p>',\n  subscriber_list_id: 1,\n  sender_name: 'Alex from Acme',\n  reply_to: 'alex@yourdomain.com',\n  language: 'en',\n  enable_tracking: true\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        120,
+        260
+      ],
+      "id": "be5dcd11-50c6-4acd-a6eb-406ccde3d090",
+      "name": "Launch campaign",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Bulko API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd4049f6-5a92-4b39-b330-984d10b10ae9",
+              "name": "campaign_id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "24855525-c4dc-4205-b242-7fb475ad1ffd",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "2619431c-d79f-462a-8833-b44bbc46ea0f",
+              "name": "recipients",
+              "value": "={{ $json.recipients }}",
+              "type": "number"
+            },
+            {
+              "id": "902cd97a-b96c-4768-af42-058f8fe6c717",
+              "name": "stats_url",
+              "value": "={{ $json.stats_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        260
+      ],
+      "id": "93ef4ef8-5acd-42e6-804b-35a69452fc12",
+      "name": "Campaign summary"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive lead": {
+      "main": [
+        [
+          {
+            "node": "Valid email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid email?": {
+      "main": [
+        [
+          {
+            "node": "Import into Bulko list",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Import into Bulko list": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run campaign manually": {
+      "main": [
+        [
+          {
+            "node": "Launch campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Launch campaign": {
+      "main": [
+        [
+          {
+            "node": "Campaign summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
