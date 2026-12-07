@@ -13,7 +13,7 @@
         -760,
         -260
       ],
-      "id": "31f86f54-39b1-49f5-93e0-89783f682571",
+      "id": "67669fda-5b6a-493b-9eb2-7cf5c3a62cc8",
       "name": "Sticky Note - Overview"
     },
     {
@@ -29,7 +29,7 @@
         -760,
         20
       ],
-      "id": "99f7f028-6309-4dc8-98b2-81c7158dab2b",
+      "id": "a2ed07fe-85ff-4e55-8a4d-2c2660d17017",
       "name": "Sticky Note - Setup"
     },
     {
@@ -49,7 +49,7 @@
         -180,
         -60
       ],
-      "id": "4f04a000-493c-4d94-b558-78e1e8439fa4",
+      "id": "bcab86af-1482-4040-bff8-f6652d8e994c",
       "name": "Every 15 minutes"
     },
     {
@@ -79,7 +79,7 @@
         40,
         -60
       ],
-      "id": "7116223f-d17c-4e3c-9d31-f8c16ac059cf",
+      "id": "58c37f74-6dc2-4673-a947-43d07d23d10e",
       "name": "Get positive replies from Bulko",
       "credentials": {
         "httpHeaderAuth": {
@@ -99,7 +99,7 @@
         260,
         -60
       ],
-      "id": "8f44244a-acc5-4263-9f40-a679e4e70864",
+      "id": "99f36ffb-3c75-4f9c-874c-a8e234a14bb7",
       "name": "Split replies"
     },
     {
@@ -114,7 +114,7 @@
         480,
         -60
       ],
-      "id": "28c00620-fd43-4399-9271-e19cd032e265",
+      "id": "296066a6-f267-4b4d-954a-f97b97e300b6",
       "name": "Skip already handled"
     },
     {
@@ -134,7 +134,7 @@
         720,
         -140
       ],
-      "id": "69c0a3f1-ae16-4052-a077-cdc115193d6b",
+      "id": "dd03f16a-46f0-4211-8569-ed89980329cc",
       "name": "Post to Slack",
       "credentials": {
         "slackApi": {
@@ -181,7 +181,7 @@
         720,
         80
       ],
-      "id": "5708cc92-2602-4f45-a59c-1fa37bb2aa95",
+      "id": "b6b9f9a0-b953-48f2-85b6-eb3db2e46860",
       "name": "Log in Google Sheets",
       "credentials": {
         "googleSheetsOAuth2Api": {

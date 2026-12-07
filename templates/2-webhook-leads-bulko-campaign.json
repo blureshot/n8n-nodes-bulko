@@ -13,7 +13,7 @@
         -760,
         -300
       ],
-      "id": "572173eb-d6af-4531-b524-12bc81f785f3",
+      "id": "bb65cdb0-ad54-43bf-bfb0-62ad9567c07b",
       "name": "Sticky Note - Overview"
     },
     {
@@ -29,7 +29,7 @@
         -760,
         60
       ],
-      "id": "76dbcecd-2b91-49af-aa3c-a1ecd54c14cb",
+      "id": "965e77d9-56ed-47ef-b249-428aeebd55e4",
       "name": "Sticky Note - Setup"
     },
     {
@@ -45,9 +45,9 @@
         -160,
         -200
       ],
-      "id": "4fe80f9a-709c-4333-8a62-1666484b7016",
+      "id": "e889ba5f-29b2-4054-a8a5-84de87c38de3",
       "name": "Receive lead",
-      "webhookId": "55f78c68-2a89-4bfe-9b9b-73f01cb80afa"
+      "webhookId": "172a7bc1-426a-439a-ae08-e6a3aee82484"
     },
     {
       "parameters": {
@@ -60,7 +60,7 @@
           },
           "conditions": [
             {
-              "id": "b2f43058-ab2c-4280-a6dd-8fe0dfc89f83",
+              "id": "58f70802-1355-4336-bfea-10ef9e8817ed",
               "leftValue": "={{ $json.body.email }}",
               "rightValue": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
               "operator": {
@@ -80,7 +80,7 @@
         60,
         -200
       ],
-      "id": "58833585-efae-4b44-b027-fb1834b746f1",
+      "id": "bd0cd6c0-e5ee-48c7-8e94-10ef9d77b264",
       "name": "Valid email?"
     },
     {
@@ -100,7 +100,7 @@
         300,
         -260
       ],
-      "id": "b6956d63-fa29-4a9d-ad5a-f94a1e53b16e",
+      "id": "d27539a7-05a7-4db4-8a76-da3e5b16b8c6",
       "name": "Import into Bulko list",
       "credentials": {
         "httpHeaderAuth": {
@@ -123,7 +123,7 @@
         540,
         -260
       ],
-      "id": "744f109e-3daf-48ad-bcf9-3236fcfcd663",
+      "id": "6a3e2046-3ae0-4c49-a1fc-5a55d3dbc0f1",
       "name": "Respond OK"
     },
     {
@@ -140,7 +140,7 @@
         300,
         -100
       ],
-      "id": "1b016f69-c85b-42dc-9133-5aaf85676f2f",
+      "id": "da3f5019-b254-480e-a009-a4c4b13aa387",
       "name": "Respond invalid"
     },
     {
@@ -151,7 +151,7 @@
         -160,
         260
       ],
-      "id": "5c17ff05-5cff-46a4-b0c5-1dd788b4ab87",
+      "id": "0404a913-d6be-4e59-b821-1cdafe21722d",
       "name": "Run campaign manually"
     },
     {
@@ -162,7 +162,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({\n  name: 'Outreach ' + $now.toFormat('yyyy-LL-dd'),\n  subject: 'A quick idea for your team',\n  body: '<p>Hello,</p><p>Replace this with your own short, specific message.</p><p>Best,<br>Alex</p>',\n  subscriber_list_id: 1,\n  sender_name: 'Alex from Acme',\n  reply_to: 'alex@yourdomain.com',\n  language: 'en',\n  enable_tracking: true\n}) }}",
+        "jsonBody": "={{ JSON.stringify({\n  name: 'Outreach ' + $now.toFormat('yyyy-LL-dd'),\n  subject: 'A quick idea for your team',\n  body: '<p>Hello,</p><p>Replace this with your own short, specific message.</p><p>Best,<br>Alex</p>',\n  subscriber_list_id: 1,\n  sender_name: 'Alex from Acme',\n  reply_to: 'sender@example.com',\n  language: 'en',\n  enable_tracking: true\n}) }}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -171,7 +171,7 @@
         120,
         260
       ],
-      "id": "be5dcd11-50c6-4acd-a6eb-406ccde3d090",
+      "id": "5a1326c6-fad2-4ee4-96c8-263566d46c3e",
       "name": "Launch campaign",
       "credentials": {
         "httpHeaderAuth": {
@@ -185,25 +185,25 @@
         "assignments": {
           "assignments": [
             {
-              "id": "fd4049f6-5a92-4b39-b330-984d10b10ae9",
+              "id": "27636d3b-c29a-44a3-9adc-b3e762653a19",
               "name": "campaign_id",
               "value": "={{ $json.id }}",
               "type": "number"
             },
             {
-              "id": "24855525-c4dc-4205-b242-7fb475ad1ffd",
+              "id": "ac92e1ad-992a-4835-bb03-2b50c39991ef",
               "name": "status",
               "value": "={{ $json.status }}",
               "type": "string"
             },
             {
-              "id": "2619431c-d79f-462a-8833-b44bbc46ea0f",
+              "id": "19852355-91e3-419d-8e0c-7c97d23784c0",
               "name": "recipients",
               "value": "={{ $json.recipients }}",
               "type": "number"
             },
             {
-              "id": "902cd97a-b96c-4768-af42-058f8fe6c717",
+              "id": "7b7f8121-5ef3-4f29-88d9-a67f26423db7",
               "name": "stats_url",
               "value": "={{ $json.stats_url }}",
               "type": "string"
@@ -218,7 +218,7 @@
         380,
         260
       ],
-      "id": "93ef4ef8-5acd-42e6-804b-35a69452fc12",
+      "id": "90ec8f3a-09f2-40b4-a994-f2b29c210cdf",
       "name": "Campaign summary"
     }
   ],

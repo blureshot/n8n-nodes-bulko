@@ -13,7 +13,7 @@
         -720,
         -220
       ],
-      "id": "9924730a-8a07-4ee3-8a82-63c82c3c7fda",
+      "id": "a732c215-ce54-49e0-b0ac-1c43f7f70ffd",
       "name": "Sticky Note - Overview"
     },
     {
@@ -29,7 +29,7 @@
         -720,
         140
       ],
-      "id": "d85dc7a3-a7ba-4fb3-819b-98b9e98c3d4e",
+      "id": "dc7289e8-684e-489f-b7f8-905863dcbcc8",
       "name": "Sticky Note - Setup"
     },
     {
@@ -45,7 +45,7 @@
         -120,
         -220
       ],
-      "id": "bce681c0-b578-413c-bf47-7e6a5cf9d599",
+      "id": "28b4c3ff-5cc9-4053-a71c-6b2cc0f05969",
       "name": "Sticky Note - Compliance"
     },
     {
@@ -65,7 +65,7 @@
         -120,
         20
       ],
-      "id": "f1c4c3b4-ea2d-4092-afbb-621702309658",
+      "id": "4caff766-0bf2-4158-9621-37da152a3e11",
       "name": "Every weekday at 9:00"
     },
     {
@@ -97,7 +97,7 @@
         120,
         20
       ],
-      "id": "681dccbc-084d-4c3e-844b-f7b4b3365d40",
+      "id": "281a61f0-ac83-4db9-abe9-57a3b39c3c24",
       "name": "Get unsent leads",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -116,7 +116,7 @@
         340,
         20
       ],
-      "id": "60df292f-ad72-4507-9202-32e766c6b1ba",
+      "id": "3705e523-a1c0-4dec-adec-88b79b596d17",
       "name": "Daily limit"
     },
     {
@@ -130,19 +130,19 @@
         560,
         20
       ],
-      "id": "f2f6deff-eadc-4fc1-bf61-d542b343fba5",
+      "id": "08da0a16-0846-4aac-8f31-8d096bcb5a9d",
       "name": "Loop over leads"
     },
     {
       "parameters": {
-        "fromEmail": "Alex from Acme <alex@yourdomain.com>",
+        "fromEmail": "Alex from Acme <sender@example.com>",
         "toEmail": "={{ $json.email }}",
         "subject": "=Quick question, {{ $json.first_name || 'there' }}",
         "emailFormat": "html",
         "html": "=<p>Hi {{ $json.first_name || 'there' }},</p>\n<p>I noticed {{ $json.company || 'your team' }} and thought this might be relevant. Replace this text with your own short, specific message.</p>\n<p>Best,<br>Alex</p>\n<p style=\"font-size:12px;color:#888\"><a href=\"{{ '{{unsubscribe_url}}' }}\">Unsubscribe</a></p>",
         "options": {
           "appendAttribution": false,
-          "replyTo": "alex@yourdomain.com"
+          "replyTo": "sender@example.com"
         }
       },
       "type": "n8n-nodes-base.emailSend",
@@ -151,7 +151,7 @@
         800,
         40
       ],
-      "id": "0b277279-2156-4273-88f2-5cc2589722ef",
+      "id": "cc8b5213-c3a5-4960-bf46-3aced02a8d5c",
       "name": "Send email via Bulko SMTP",
       "credentials": {
         "smtp": {
@@ -197,7 +197,7 @@
         1060,
         -40
       ],
-      "id": "e7cf60f7-12b5-4cb7-802a-cbae248e1fdc",
+      "id": "b98b430b-0399-47c2-b297-705cf2ca597b",
       "name": "Mark as sent",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -242,7 +242,7 @@
         1060,
         160
       ],
-      "id": "3065d897-7dcd-4d2b-a44c-ba1ad91951dd",
+      "id": "e7d44932-aeb5-4a2b-a3ba-2e18478433d2",
       "name": "Mark as failed",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -262,7 +262,7 @@
         1300,
         60
       ],
-      "id": "337f78a7-1d6b-42a6-8abd-2742b4f00be9",
+      "id": "90455c2c-830c-4151-8431-3d622142bdc3",
       "name": "Pause between sends"
     }
   ],
